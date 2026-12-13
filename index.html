@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>New Tab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2303080b'/%3E%3Ctext x='8' y='12' font-family='monospace' font-size='11' text-anchor='middle' fill='%23f07a4f'%3E%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage" aria-hidden="true"></div>
+
+  <main class="shell">
+    <nav id="themes" class="themes glass ui-block" data-veil="0.95" data-avoid="0.3" aria-label="Theme"><div class="themes-track"><span class="lens" aria-hidden="true"></span></div></nav>
+
+    <section class="center">
+      <h1 id="greeting" class="greeting ui-block" data-veil="0.2"></h1>
+      <form id="search" class="search glass ui-block" data-veil="0.92" data-avoid="0.3" role="search" autocomplete="off">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" autofocus spellcheck="false" enterkeyhint="search" aria-label="Search">
+        <kbd>/</kbd>
+      </form>
+    </section>
+
+    <div class="corner">
+      <div id="panel" class="panel glass ui-block" data-veil="0.7" hidden>
+        <label class="field"><span id="lbl-name"></span><input id="f-name" type="text" maxlength="40" autocomplete="off"></label>
+        <label class="field"><span id="lbl-engine"></span><select id="f-engine"></select></label>
+        <label class="field"><span id="lbl-open"></span><select id="f-open"></select></label>
+        <label class="field"><span id="lbl-style"></span><select id="f-style"></select></label>
+        <p id="hint" class="hint"></p>
+      </div>
+      <button id="settings-toggle" class="icon-btn glass" type="button" aria-expanded="false" aria-controls="panel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="src/core/ns.js"></script>
+  <script src="src/core/math.js"></script>
+  <script src="src/core/assets.js"></script>
+  <script src="src/core/grid.js"></script>
+  <script src="src/core/painter.js"></script>
+  <script src="src/core/gl.js"></script>
+  <script src="src/core/renderer.js"></script>
+  <script src="src/core/particles.js"></script>
+  <script src="src/core/steer.js"></script>
+  <script src="src/core/loop.js"></script>
+  <script src="src/core/world.js"></script>
+  <script src="src/core/air.js"></script>
+
+  <script src="src/fields/caustics.js"></script>
+  <script src="src/fields/rays.js"></script>
+  <script src="src/fields/bokeh.js"></script>
+  <script src="src/fields/grass.js"></script>
+
+  <script src="src/behaviors/swim.js"></script>
+  <script src="src/behaviors/pulse.js"></script>
+  <script src="src/behaviors/flutter.js"></script>
+  <script src="src/behaviors/glow.js"></script>
+  <script src="src/behaviors/fall.js"></script>
+  <script src="src/behaviors/drift.js"></script>
+  <script src="src/behaviors/waft.js"></script>
+  <script src="src/behaviors/float.js"></script>
+
+  <script src="src/sprites/koi.js"></script>
+  <script src="src/sprites/jelly.js"></script>
+  <script src="src/sprites/butterfly.js"></script>
+  <script src="src/sprites/firefly.js"></script>
+  <script src="src/sprites/mote.js"></script>
+  <script src="src/sprites/image.js"></script>
+  <script src="src/sprites/crystal.js"></script>
+  <script src="src/sprites/feather.js"></script>
+  <script src="src/sprites/speck.js"></script>
+
+  <script src="src/themes/koi.js"></script>
+  <script src="src/themes/jellyfish.js"></script>
+  <script src="src/themes/butterfly.js"></script>
+  <script src="src/themes/firefly.js"></script>
+  <script src="src/themes/petals.js"></script>
+  <script src="src/themes/snow.js"></script>
+  <script src="src/themes/feather.js"></script>
+
+  <script src="src/app/settings.js"></script>
+  <script src="src/app/ui.js"></script>
+  <script src="src/app/main.js"></script>
+</body>
+</html>

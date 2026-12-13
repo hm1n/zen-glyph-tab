@@ -1,0 +1,309 @@
+:root {
+  --page-bg: #03080b;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --accent: #ec6a45;
+  --fg: rgba(238, 241, 246, 0.92);
+  --muted: rgba(238, 241, 246, 0.48);
+  --glass: rgba(8, 10, 14, 0.5);
+  --glass-strong: rgba(15, 17, 22, 0.78);
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--page-bg);
+  transition: background-color 0.9s ease;
+}
+
+body {
+  font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Stage */
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+#stage.ready { opacity: 1; }
+#stage canvas { position: absolute; left: 0; top: 0; display: block; }
+
+/* Layout: the shell lets clicks through to the stage except on controls. */
+.shell {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  pointer-events: none;
+}
+
+.themes,
+.search,
+.corner { pointer-events: auto; }
+
+/* Theme switcher */
+.themes {
+  justify-self: center;
+  margin-top: 18px;
+  max-width: calc(100vw - 32px);
+  padding: 5px;
+  border-radius: 999px;
+  box-sizing: border-box;
+}
+/* The pane stays put; only the track scrolls on narrow screens. */
+.themes-track {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  border-radius: 999px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.themes-track::-webkit-scrollbar { display: none; }
+
+.pill {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  letter-spacing: 0.02em;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+.pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot);
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.pill:hover { color: var(--fg); }
+.pill:hover i,
+.pill[aria-pressed="true"] i { opacity: 1; }
+.pill[aria-pressed="true"] { color: #fff; }
+.pill:focus-visible,
+.icon-btn:focus-visible { outline: 1px solid var(--line-strong); outline-offset: 1px; }
+
+/* Center */
+.center {
+  align-self: center;
+  justify-self: center;
+  width: min(580px, calc(100vw - 32px));
+  margin-top: -7vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.greeting {
+  max-width: 100%;
+  margin: 0 0 12px;
+  font-size: clamp(20px, 2.3vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
+}
+
+.search {
+  width: 100%;
+  box-sizing: border-box;
+  height: 54px;
+  padding: 0 16px 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 27px;
+}
+.search svg { flex: none; color: rgba(255, 255, 255, 0.62); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  font: inherit;
+  font-size: 15.5px;
+  caret-color: var(--accent);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.search input::placeholder { color: rgba(255, 255, 255, 0.5); }
+.search input::-webkit-search-cancel-button { display: none; }
+
+kbd {
+  font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 5px 8px;
+  transition: opacity 0.2s;
+}
+.search:focus-within kbd { opacity: 0; }
+
+/* Settings */
+.corner {
+  justify-self: end;
+  align-self: end;
+  margin: 0 16px 16px 0;
+  position: relative;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 0;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.25s;
+}
+.icon-btn:hover,
+.icon-btn[aria-expanded="true"] { opacity: 1; }
+
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: 44px;
+  width: 264px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  border-radius: 22px;
+  --glass-tint: rgba(14, 16, 22, 0.55);
+}
+.panel[hidden] { display: none; }
+
+.field { display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.field input,
+.field select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  outline: 0;
+}
+.field input:focus,
+.field select:focus { background: rgba(255, 255, 255, 0.11); }
+.field select option { background: #15171c; }
+
+.hint { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+/* Liquid glass, after the macOS material: a nearly clear pane that blurs,
+ * brightens and saturates what is behind it, a light rim that is strongest
+ * where light enters (top left) and exits (bottom right), a soft inner glow,
+ * and a specular highlight that follows the pointer. */
+.glass {
+  --glass-tint: rgba(10, 12, 18, 0.10);
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.0) 40%, rgba(255, 255, 255, 0.02) 100%),
+    color-mix(in srgb, var(--accent) 4%, var(--glass-tint));
+  -webkit-backdrop-filter: blur(6px) saturate(200%) brightness(1.1);
+  backdrop-filter: blur(6px) saturate(200%) brightness(1.1);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.07),
+    inset 0 0 18px rgba(255, 255, 255, 0.04),
+    0 14px 40px -12px rgba(0, 0, 0, 0.6);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.glass::before,
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Rim: a 1px gradient ring cut out with a mask. */
+.glass::before {
+  padding: 1px;
+  background: linear-gradient(150deg,
+    rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 22%, rgba(255, 255, 255, 0) 50%,
+    rgba(255, 255, 255, 0.02) 76%, rgba(255, 255, 255, 0.08) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* Specular: light pooling where the pointer is. */
+.glass::after {
+  background: radial-gradient(220px circle at var(--mx, 30%) var(--my, -60%), rgba(255, 255, 255, 0.13), transparent 62%);
+  opacity: var(--hl, 0.6);
+  transition: opacity 0.35s;
+}
+
+.search.glass:focus-within {
+  --glass-tint: rgba(10, 12, 18, 0.28);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.09),
+    inset 0 0 18px rgba(255, 255, 255, 0.05),
+    0 14px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* The active theme sits under a raised glass lens that glides between tabs. */
+.lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 30px;
+  width: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.07));
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    inset 0 0 10px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 2px 10px rgba(0, 0, 0, 0.28);
+  transition: transform 0.5s cubic-bezier(0.3, 1.32, 0.45, 1), width 0.5s cubic-bezier(0.3, 1.32, 0.45, 1);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .themes { margin-top: 12px; }
+  .center { margin-top: -12vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+html.no-gl body {
+  background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--accent) 10%, var(--page-bg)), var(--page-bg) 65%);
+}
